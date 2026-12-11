@@ -154,8 +154,8 @@ void ClaimingHandlerClass::getBLEMacAddressReqHandler() {
    */
   uint8_t mac[6] = { 0xff, 0xff, 0xff, 0xff, 0xff, 0xff };
 
-#if defined(ARDUINO_OPTA) && defined(ARDUINO_ARCH_MBED)
-  if(_getPid_() == OPTA_WIFI_PID) {
+#if defined(ARDUINO_OPTA)
+  if(_has_wifi_()) {
 #endif
   bool activated = false;
   ConfiguratorAgent * connectedAgent = _agentManager.getConnectedAgent();
@@ -175,7 +175,7 @@ void ClaimingHandlerClass::getBLEMacAddressReqHandler() {
   if (activated) {
     BLE.end();
   }
-#if defined(ARDUINO_OPTA) && defined(ARDUINO_ARCH_MBED)
+#if defined(ARDUINO_OPTA)
   }
 #endif
   ProvisioningOutputMessage outputMsg;
