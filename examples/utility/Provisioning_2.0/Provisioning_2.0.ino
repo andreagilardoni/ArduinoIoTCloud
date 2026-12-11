@@ -82,7 +82,9 @@ void setup() {
       return;
     }
   }
-  if(_getPid_() != OPTA_WIFI_PID) {
+  #endif
+  #if defined(ARDUINO_OPTA)
+  if(_has_wifi_() == false) {
     //Force blinking green LED if not OPTA WiFi
     LEDFeedbackClass::getInstance().setMode(LEDFeedbackClass::LEDFeedbackMode::BLE_AVAILABLE);
   }
